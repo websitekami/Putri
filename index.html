@@ -1,611 +1,464 @@
 <html class="scroll-smooth" lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1" name="viewport" />
-    <title>SIM RS - PUTRI</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      body {
-        font-family: "Inter", sans-serif;
-      }
-    </style>
-  </head>
-  <body class="bg-gray-100 min-h-screen flex flex-col">
-    <div class="flex flex-1 min-h-0">
-      <!-- Sidebar -->
-      <aside
-        class="bg-gradient-to-b from-green-700 to-green-900 text-white w-64 flex flex-col"
-      >
-        <div
-          class="flex items-center space-x-3 px-6 py-6 border-b border-green-800"
-        >
-          <img
-            alt="Logo Rumah Sakit, simbol salib hijau dan gedung rumah sakit"
-            class="w-12 h-12 rounded"
-            height="48"
-            src="https://storage.googleapis.com/a1aa/image/cea638d5-4543-4ef1-fb2f-8d0eb9bfeefe.jpg"
-            width="48"
-          />
-          <h1 class="text-2xl font-bold leading-tight">PUTRI</h1>
-        </div>
-        <nav class="flex-1 px-4 py-6 space-y-4 text-green-200">
-          <a
-            aria-current="page"
-            class="flex items-center space-x-3 rounded-md bg-green-800 px-3 py-2 font-semibold shadow-md shadow-green-900"
-            href="#"
-          >
-            <i class="fas fa-user-plus"> </i>
-            <span> Pendaftaran Pasien </span>
-          </a>
-          <a
-            class="flex items-center space-x-3 rounded-md px-3 py-2 hover:bg-green-800 hover:text-white transition"
-            href="#"
-          >
-            <i class="fas fa-notes-medical"> </i>
-            <span> Diagnosa </span>
-          </a>
-          <a
-            class="flex items-center space-x-3 rounded-md px-3 py-2 hover:bg-green-800 hover:text-white transition"
-            href="#"
-          >
-            <i class="fas fa-file-medical-alt"> </i>
-            <span> Rekam Medis </span>
-          </a>
-          <a
-            class="flex items-center space-x-3 rounded-md px-3 py-2 hover:bg-green-800 hover:text-white transition"
-            href="#"
-          >
-            <i class="fas fa-cogs"> </i>
-            <span> Pengaturan </span>
-          </a>
-        </nav>
-        <div class="px-6 py-4 border-t border-green-800 text-sm text-green-300">
-          © 2024 SIM RS
-        </div>
-      </aside>
-      <!-- Main content -->
-      <main class="flex-grow overflow-auto p-8">
-        <section class="bg-white rounded-lg shadow p-8 max-w-5xl mx-auto">
-          <h2 class="text-2xl font-semibold mb-8 text-green-800">
-            Formulir Pendaftaran Pasien
-          </h2>
-          <form autocomplete="off" class="space-y-6" id="patientForm">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label class="block text-gray-700 font-medium mb-1" for="nama">
-                  Nama Lengkap
-                </label>
-                <input
-                  class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
-                  id="nama"
-                  name="nama"
-                  placeholder="Masukkan nama lengkap pasien"
-                  required=""
-                  type="text"
-                />
-              </div>
-              <div>
-                <label class="block text-gray-700 font-medium mb-1" for="nik">
-                  NIK (Nomor Induk Kependudukan)
-                </label>
-                <input
-                  class="w-full border border-gray-300 rounded px-3 py-2 font-mono focus:outline-none focus:ring-2 focus:ring-green-500"
-                  id="nik"
-                  name="nik"
-                  pattern="\d{16}"
-                  placeholder="Masukkan NIK 16 digit"
-                  required=""
-                  title="NIK harus 16 digit angka"
-                  type="text"
-                />
-              </div>
-              <div>
-                <label
-                  class="block text-gray-700 font-medium mb-1"
-                  for="tanggalLahir"
-                >
-                  Tanggal Lahir
-                </label>
-                <input
-                  class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
-                  id="tanggalLahir"
-                  max=""
-                  name="tanggalLahir"
-                  required=""
-                  type="date"
-                />
-              </div>
-              <div>
-                <label
-                  class="block text-gray-700 font-medium mb-1"
-                  for="jenisKelamin"
-                >
-                  Jenis Kelamin
-                </label>
-                <select
-                  class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
-                  id="jenisKelamin"
-                  name="jenisKelamin"
-                  required=""
-                >
-                  <option disabled="" selected="" value="">
-                    Pilih jenis kelamin
-                  </option>
-                  <option value="Laki-laki">Laki-laki</option>
-                  <option value="Perempuan">Perempuan</option>
-                </select>
-              </div>
-              <div class="md:col-span-2">
-                <label
-                  class="block text-gray-700 font-medium mb-1"
-                  for="alamat"
-                >
-                  Alamat
-                </label>
-                <textarea
-                  class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
-                  id="alamat"
-                  name="alamat"
-                  placeholder="Masukkan alamat lengkap pasien"
-                  required=""
-                  rows="3"
-                ></textarea>
-              </div>
-              <div>
-                <label
-                  class="block text-gray-700 font-medium mb-1"
-                  for="noTelepon"
-                >
-                  No. Telepon
-                </label>
-                <input
-                  class="w-full border border-gray-300 rounded px-3 py-2 font-mono focus:outline-none focus:ring-2 focus:ring-green-500"
-                  id="noTelepon"
-                  name="noTelepon"
-                  pattern="^\+?\d{9,15}$"
-                  placeholder="Contoh: +6281234567890"
-                  required=""
-                  title="Masukkan nomor telepon yang valid, bisa dengan kode negara"
-                  type="tel"
-                />
-              </div>
-              <div>
-                <label
-                  class="block text-gray-700 font-medium mb-1"
-                  for="keluhan"
-                >
-                  Keluhan / Diagnosa Sementara
-                </label>
-                <textarea
-                  class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
-                  id="keluhan"
-                  name="keluhan"
-                  placeholder="Masukkan keluhan pasien"
-                  required=""
-                  rows="3"
-                ></textarea>
-              </div>
-              <div>
-                <label
-                  class="block text-gray-700 font-medium mb-1"
-                  for="kodeDiagnosa"
-                >
-                  Kode Diagnosa Otomatis
-                </label>
-                <input
-                  class="w-full border border-gray-300 rounded bg-gray-100 px-3 py-2 font-mono text-gray-600 cursor-not-allowed"
-                  id="kodeDiagnosa"
-                  name="kodeDiagnosa"
-                  placeholder="Kode diagnosa akan muncul otomatis"
-                  readonly=""
-                  type="text"
-                />
-              </div>
-            </div>
-            <div class="flex justify-end space-x-4 pt-4">
-              <button
-                class="px-6 py-2 rounded border border-green-600 text-green-700 hover:bg-green-100 transition"
-                id="btnReset"
-                type="reset"
-              >
-                Reset
-              </button>
-              <button
-                class="px-6 py-2 rounded bg-green-700 text-white hover:bg-green-800 transition flex items-center space-x-2"
-                id="btnSubmit"
-                type="submit"
-              >
-                <i class="fas fa-save"> </i>
-                <span> Simpan </span>
-              </button>
-            </div>
-          </form>
-        </section>
-        <section class="bg-white rounded-lg shadow p-8 max-w-7xl mx-auto mt-12">
-          <h2 class="text-2xl font-semibold mb-6 text-green-800">
-            Data Pasien Terdaftar
-          </h2>
-          <div class="overflow-x-auto">
-            <table
-              class="min-w-full table-auto border-collapse border border-gray-300"
-            >
-              <thead class="bg-green-100 text-green-800 font-semibold">
-                <tr>
-                  <th class="border border-gray-300 px-3 py-2 text-left w-12">
-                    No
-                  </th>
-                  <th
-                    class="border border-gray-300 px-3 py-2 text-left min-w-[140px]"
-                  >
-                    Nama Lengkap
-                  </th>
-                  <th
-                    class="border border-gray-300 px-3 py-2 text-left font-mono min-w-[140px]"
-                  >
-                    NIK
-                  </th>
-                  <th class="border border-gray-300 px-3 py-2 text-left w-32">
-                    Tanggal Lahir
-                  </th>
-                  <th class="border border-gray-300 px-3 py-2 text-left w-28">
-                    Jenis Kelamin
-                  </th>
-                  <th
-                    class="border border-gray-300 px-3 py-2 text-left max-w-xs truncate"
-                  >
-                    Alamat
-                  </th>
-                  <th
-                    class="border border-gray-300 px-3 py-2 text-left font-mono min-w-[120px]"
-                  >
-                    No. Telepon
-                  </th>
-                  <th
-                    class="border border-gray-300 px-3 py-2 text-left max-w-xs truncate"
-                  >
-                    Keluhan
-                  </th>
-                  <th
-                    class="border border-gray-300 px-3 py-2 text-left font-mono w-36"
-                  >
-                    Kode Diagnosa
-                  </th>
-                  <th class="border border-gray-300 px-3 py-2 text-center w-28">
-                    Aksi
-                  </th>
-                </tr>
-              </thead>
-              <tbody class="text-gray-700" id="patientTableBody">
-                <!-- Data pasien akan muncul di sini -->
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </main>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   SIM RS - Pendaftaran Pasien dengan Sidebar &amp; Diagnosa Otomatis
+  </title>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+  <style>
+   body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+ </head>
+ <body class="bg-gray-100 min-h-screen flex flex-col">
+  <div class="flex flex-1 min-h-0 flex-col md:flex-row">
+   <!-- Sidebar -->
+   <aside class="bg-gradient-to-b from-green-700 to-green-900 text-white w-full md:w-64 flex flex-row md:flex-col overflow-x-auto md:overflow-visible">
+    <div class="flex items-center space-x-3 px-4 py-4 border-b border-green-800 md:border-b-0 md:border-b md:border-green-800 md:justify-start justify-between w-full md:w-auto">
+     <div class="flex items-center space-x-3">
+      <img alt="Logo Rumah Sakit, simbol salib hijau dan gedung rumah sakit" class="w-10 h-10 rounded" height="40" src="https://storage.googleapis.com/a1aa/image/cea638d5-4543-4ef1-fb2f-8d0eb9bfeefe.jpg" width="40"/>
+      <h1 class="text-xl font-bold leading-tight hidden md:block">
+       SIM RS
+      </h1>
+     </div>
+     <button aria-label="Toggle sidebar menu" class="md:hidden text-green-300 hover:text-white focus:outline-none" id="sidebarToggle">
+      <i class="fas fa-bars fa-lg"></i>
+     </button>
     </div>
-    <script>
-      // Set max date for Tanggal Lahir to today
-      const tanggalLahirInput = document.getElementById("tanggalLahir");
-      const today = new Date().toISOString().split("T")[0];
-      tanggalLahirInput.setAttribute("max", today);
+    <nav class="flex-1 px-2 py-4 space-x-4 md:space-x-0 md:space-y-4 flex md:flex-col" id="sidebarNav">
+     <a aria-current="page" class="flex items-center space-x-3 rounded-md bg-green-800 px-3 py-2 font-semibold shadow-md shadow-green-900 whitespace-nowrap" href="#">
+      <i class="fas fa-user-plus">
+      </i>
+      <span>
+       Pendaftaran Pasien
+      </span>
+     </a>
+     <a class="flex items-center space-x-3 rounded-md px-3 py-2 hover:bg-green-800 hover:text-white transition whitespace-nowrap" href="#">
+      <i class="fas fa-notes-medical">
+      </i>
+      <span>
+       Diagnosa
+      </span>
+     </a>
+     <a class="flex items-center space-x-3 rounded-md px-3 py-2 hover:bg-green-800 hover:text-white transition whitespace-nowrap" href="#">
+      <i class="fas fa-file-medical-alt">
+      </i>
+      <span>
+       Rekam Medis
+      </span>
+     </a>
+     <a class="flex items-center space-x-3 rounded-md px-3 py-2 hover:bg-green-800 hover:text-white transition whitespace-nowrap" href="#">
+      <i class="fas fa-cogs">
+      </i>
+      <span>
+       Pengaturan
+      </span>
+     </a>
+    </nav>
+    <div class="px-6 py-4 border-t border-green-800 text-sm text-green-300 text-center md:text-left whitespace-nowrap">
+     © 2024 SIM RS
+    </div>
+   </aside>
+   <!-- Main content -->
+   <main class="flex-grow overflow-auto p-6 md:p-8">
+    <section class="bg-white rounded-lg shadow p-6 max-w-5xl mx-auto">
+     <h2 class="text-2xl font-semibold mb-6 text-green-800">
+      Formulir Pendaftaran Pasien
+     </h2>
+     <form autocomplete="off" class="space-y-6" id="patientForm">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+       <div>
+        <label class="block text-gray-700 font-medium mb-1" for="nama">
+         Nama Lengkap
+        </label>
+        <input class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" id="nama" name="nama" placeholder="Masukkan nama lengkap pasien" required="" type="text"/>
+       </div>
+       <div>
+        <label class="block text-gray-700 font-medium mb-1" for="nik">
+         NIK (Nomor Induk Kependudukan)
+        </label>
+        <input class="w-full border border-gray-300 rounded px-3 py-2 font-mono focus:outline-none focus:ring-2 focus:ring-green-500" id="nik" name="nik" pattern="\d{16}" placeholder="Masukkan NIK 16 digit" required="" title="NIK harus 16 digit angka" type="text"/>
+       </div>
+       <div>
+        <label class="block text-gray-700 font-medium mb-1" for="tanggalLahir">
+         Tanggal Lahir
+        </label>
+        <input class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" id="tanggalLahir" max="" name="tanggalLahir" required="" type="date"/>
+       </div>
+       <div>
+        <label class="block text-gray-700 font-medium mb-1" for="jenisKelamin">
+         Jenis Kelamin
+        </label>
+        <select class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" id="jenisKelamin" name="jenisKelamin" required="">
+         <option disabled="" selected="" value="">
+          Pilih jenis kelamin
+         </option>
+         <option value="Laki-laki">
+          Laki-laki
+         </option>
+         <option value="Perempuan">
+          Perempuan
+         </option>
+        </select>
+       </div>
+       <div class="sm:col-span-2">
+        <label class="block text-gray-700 font-medium mb-1" for="alamat">
+         Alamat
+        </label>
+        <textarea class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" id="alamat" name="alamat" placeholder="Masukkan alamat lengkap pasien" required="" rows="3"></textarea>
+       </div>
+       <div>
+        <label class="block text-gray-700 font-medium mb-1" for="noTelepon">
+         No. Telepon
+        </label>
+        <input class="w-full border border-gray-300 rounded px-3 py-2 font-mono focus:outline-none focus:ring-2 focus:ring-green-500" id="noTelepon" name="noTelepon" pattern="^\+?\d{9,15}$" placeholder="Contoh: +6281234567890" required="" title="Masukkan nomor telepon yang valid, bisa dengan kode negara" type="tel"/>
+       </div>
+       <div>
+        <label class="block text-gray-700 font-medium mb-1" for="keluhan">
+         Keluhan / Diagnosa Sementara
+        </label>
+        <textarea class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" id="keluhan" name="keluhan" placeholder="Masukkan keluhan pasien" required="" rows="3"></textarea>
+       </div>
+       <div>
+        <label class="block text-gray-700 font-medium mb-1" for="kodeDiagnosa">
+         Kode Diagnosa Otomatis
+        </label>
+        <input class="w-full border border-gray-300 rounded bg-gray-100 px-3 py-2 font-mono text-gray-600 cursor-not-allowed" id="kodeDiagnosa" name="kodeDiagnosa" placeholder="Kode diagnosa akan muncul otomatis" readonly="" type="text"/>
+       </div>
+      </div>
+      <div class="flex flex-col sm:flex-row justify-end space-y-3 sm:space-y-0 sm:space-x-4 pt-4">
+       <button class="px-6 py-2 rounded border border-green-600 text-green-700 hover:bg-green-100 transition" id="btnReset" type="reset">
+        Reset
+       </button>
+       <button class="px-6 py-2 rounded bg-green-700 text-white hover:bg-green-800 transition flex items-center justify-center space-x-2" id="btnSubmit" type="submit">
+        <i class="fas fa-save">
+        </i>
+        <span>
+         Simpan
+        </span>
+       </button>
+      </div>
+     </form>
+    </section>
+    <section class="bg-white rounded-lg shadow p-6 max-w-full mx-auto mt-10 overflow-x-auto">
+     <h2 class="text-2xl font-semibold mb-6 text-green-800">
+      Data Pasien Terdaftar
+     </h2>
+     <table class="min-w-full table-auto border-collapse border border-gray-300">
+      <thead class="bg-green-100 text-green-800 font-semibold whitespace-nowrap">
+       <tr>
+        <th class="border border-gray-300 px-3 py-2 text-left w-12">
+         No
+        </th>
+        <th class="border border-gray-300 px-3 py-2 text-left min-w-[140px]">
+         Nama Lengkap
+        </th>
+        <th class="border border-gray-300 px-3 py-2 text-left font-mono min-w-[140px]">
+         NIK
+        </th>
+        <th class="border border-gray-300 px-3 py-2 text-left w-32">
+         Tanggal Lahir
+        </th>
+        <th class="border border-gray-300 px-3 py-2 text-left w-28">
+         Jenis Kelamin
+        </th>
+        <th class="border border-gray-300 px-3 py-2 text-left max-w-xs truncate">
+         Alamat
+        </th>
+        <th class="border border-gray-300 px-3 py-2 text-left font-mono min-w-[120px]">
+         No. Telepon
+        </th>
+        <th class="border border-gray-300 px-3 py-2 text-left max-w-xs truncate">
+         Keluhan
+        </th>
+        <th class="border border-gray-300 px-3 py-2 text-left font-mono w-36">
+         Kode Diagnosa
+        </th>
+        <th class="border border-gray-300 px-3 py-2 text-center w-28">
+         Aksi
+        </th>
+       </tr>
+      </thead>
+      <tbody class="text-gray-700" id="patientTableBody">
+       <!-- Data pasien akan muncul di sini -->
+      </tbody>
+     </table>
+    </section>
+   </main>
+  </div>
+  <script>
+   // Sidebar toggle for small screens
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebarNav = document.getElementById('sidebarNav');
+    sidebarToggle.addEventListener('click', () => {
+      sidebarNav.classList.toggle('hidden');
+    });
 
-      const form = document.getElementById("patientForm");
-      const tableBody = document.getElementById("patientTableBody");
-      const btnSubmit = document.getElementById("btnSubmit");
-      const btnReset = document.getElementById("btnReset");
-      const keluhanInput = document.getElementById("keluhan");
-      const kodeDiagnosaInput = document.getElementById("kodeDiagnosa");
+    // Set max date for Tanggal Lahir to today
+    const tanggalLahirInput = document.getElementById('tanggalLahir');
+    const today = new Date().toISOString().split('T')[0];
+    tanggalLahirInput.setAttribute('max', today);
 
-      let patients = [];
-      let editIndex = -1;
+    const form = document.getElementById('patientForm');
+    const tableBody = document.getElementById('patientTableBody');
+    const btnSubmit = document.getElementById('btnSubmit');
+    const btnReset = document.getElementById('btnReset');
+    const keluhanInput = document.getElementById('keluhan');
+    const kodeDiagnosaInput = document.getElementById('kodeDiagnosa');
 
-      // Diagnosa otomatis: contoh mapping kata kunci keluhan ke kode ICD-10 sederhana
-      // Ini contoh sederhana, bisa dikembangkan lebih lanjut
-      const diagnosaMap = [
-        {
-          keywords: ["demam", "panas", "suhu tinggi"],
-          code: "A01",
-          description: "Demam",
-        },
-        {
-          keywords: ["batuk", "batuk berdahak", "batuk kering"],
-          code: "J00",
-          description: "Batuk",
-        },
-        {
-          keywords: ["sesak", "sesak napas", "napas pendek"],
-          code: "J45",
-          description: "Asma",
-        },
-        {
-          keywords: ["sakit kepala", "pusing", "kepala nyeri"],
-          code: "R51",
-          description: "Sakit Kepala",
-        },
-        {
-          keywords: ["nyeri dada", "sakit dada"],
-          code: "I20",
-          description: "Angina Pektoris",
-        },
-        {
-          keywords: ["mual", "muntah"],
-          code: "R11",
-          description: "Mual dan Muntah",
-        },
-        { keywords: ["diare", "mencret"], code: "A09", description: "Diare" },
-        {
-          keywords: ["ruam", "gatal", "eksim"],
-          code: "L29",
-          description: "Ruam Kulit",
-        },
-        {
-          keywords: ["luka", "terluka", "cedera"],
-          code: "S01",
-          description: "Luka",
-        },
-        {
-          keywords: ["infeksi", "radang"],
-          code: "A49",
-          description: "Infeksi Bakteri",
-        },
-      ];
+    let patients = [];
+    let editIndex = -1;
 
-      // Fungsi untuk cari kode diagnosa berdasarkan keluhan
-      function getKodeDiagnosa(keluhan) {
-        if (!keluhan) return "";
-        const keluhanLower = keluhan.toLowerCase();
-        for (const diag of diagnosaMap) {
-          for (const kw of diag.keywords) {
-            if (keluhanLower.includes(kw)) {
-              return diag.code;
-            }
+    // Diagnosa otomatis: contoh mapping kata kunci keluhan ke kode ICD-10 sederhana
+    // Ini contoh sederhana, bisa dikembangkan lebih lanjut
+    const diagnosaMap = [
+      { keywords: ['demam', 'panas', 'suhu tinggi'], code: 'A01', description: 'Demam' },
+      { keywords: ['batuk', 'batuk berdahak', 'batuk kering'], code: 'J00', description: 'Batuk' },
+      { keywords: ['sesak', 'sesak napas', 'napas pendek'], code: 'J45', description: 'Asma' },
+      { keywords: ['sakit kepala', 'pusing', 'kepala nyeri'], code: 'R51', description: 'Sakit Kepala' },
+      { keywords: ['nyeri dada', 'sakit dada'], code: 'I20', description: 'Angina Pektoris' },
+      { keywords: ['mual', 'muntah'], code: 'R11', description: 'Mual dan Muntah' },
+      { keywords: ['diare', 'mencret'], code: 'A09', description: 'Diare' },
+      { keywords: ['ruam', 'gatal', 'eksim'], code: 'L29', description: 'Ruam Kulit' },
+      { keywords: ['luka', 'terluka', 'cedera'], code: 'S01', description: 'Luka' },
+      { keywords: ['infeksi', 'radang'], code: 'A49', description: 'Infeksi Bakteri' }
+    ];
+
+    // Fungsi untuk cari kode diagnosa berdasarkan keluhan
+    function getKodeDiagnosa(keluhan) {
+      if (!keluhan) return '';
+      const keluhanLower = keluhan.toLowerCase();
+      for (const diag of diagnosaMap) {
+        for (const kw of diag.keywords) {
+          if (keluhanLower.includes(kw)) {
+            return diag.code;
           }
         }
-        return "Z99"; // Kode default jika tidak ditemukan diagnosa spesifik
       }
+      return 'Z99'; // Kode default jika tidak ditemukan diagnosa spesifik
+    }
 
-      // Update kode diagnosa otomatis saat keluhan diubah
-      keluhanInput.addEventListener("input", () => {
-        const kode = getKodeDiagnosa(keluhanInput.value.trim());
-        kodeDiagnosaInput.value = kode;
-      });
+    // Update kode diagnosa otomatis saat keluhan diubah
+    keluhanInput.addEventListener('input', () => {
+      const kode = getKodeDiagnosa(keluhanInput.value.trim());
+      kodeDiagnosaInput.value = kode;
+    });
 
-      // Load data from localStorage
-      function loadPatients() {
-        const data = localStorage.getItem("patients");
-        if (data) {
-          patients = JSON.parse(data);
-        } else {
-          patients = [];
-        }
+    // Load data from localStorage
+    function loadPatients() {
+      const data = localStorage.getItem('patients');
+      if (data) {
+        patients = JSON.parse(data);
+      } else {
+        patients = [];
       }
+    }
 
-      // Save data to localStorage
-      function savePatients() {
-        localStorage.setItem("patients", JSON.stringify(patients));
+    // Save data to localStorage
+    function savePatients() {
+      localStorage.setItem('patients', JSON.stringify(patients));
+    }
+
+    // Render table rows
+    function renderTable() {
+      tableBody.innerHTML = '';
+      if (patients.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.setAttribute('colspan', '10');
+        td.className = 'text-center py-4 text-gray-500 italic';
+        td.textContent = 'Belum ada data pasien yang terdaftar.';
+        tr.appendChild(td);
+        tableBody.appendChild(tr);
+        return;
       }
+      patients.forEach((patient, index) => {
+        const tr = document.createElement('tr');
+        tr.className = index % 2 === 0 ? 'bg-white' : 'bg-green-50';
 
-      // Render table rows
-      function renderTable() {
-        tableBody.innerHTML = "";
-        if (patients.length === 0) {
-          const tr = document.createElement("tr");
-          const td = document.createElement("td");
-          td.setAttribute("colspan", "10");
-          td.className = "text-center py-4 text-gray-500 italic";
-          td.textContent = "Belum ada data pasien yang terdaftar.";
-          tr.appendChild(td);
-          tableBody.appendChild(tr);
-          return;
-        }
-        patients.forEach((patient, index) => {
-          const tr = document.createElement("tr");
-          tr.className = index % 2 === 0 ? "bg-white" : "bg-green-50";
+        // No
+        const tdNo = document.createElement('td');
+        tdNo.className = 'border border-gray-300 px-3 py-2';
+        tdNo.textContent = index + 1;
+        tr.appendChild(tdNo);
 
-          // No
-          const tdNo = document.createElement("td");
-          tdNo.className = "border border-gray-300 px-3 py-2";
-          tdNo.textContent = index + 1;
-          tr.appendChild(tdNo);
+        // Nama Lengkap
+        const tdNama = document.createElement('td');
+        tdNama.className = 'border border-gray-300 px-3 py-2';
+        tdNama.textContent = patient.nama;
+        tr.appendChild(tdNama);
 
-          // Nama Lengkap
-          const tdNama = document.createElement("td");
-          tdNama.className = "border border-gray-300 px-3 py-2";
-          tdNama.textContent = patient.nama;
-          tr.appendChild(tdNama);
+        // NIK
+        const tdNik = document.createElement('td');
+        tdNik.className = 'border border-gray-300 px-3 py-2 font-mono';
+        tdNik.textContent = patient.nik;
+        tr.appendChild(tdNik);
 
-          // NIK
-          const tdNik = document.createElement("td");
-          tdNik.className = "border border-gray-300 px-3 py-2 font-mono";
-          tdNik.textContent = patient.nik;
-          tr.appendChild(tdNik);
+        // Tanggal Lahir
+        const tdTgl = document.createElement('td');
+        tdTgl.className = 'border border-gray-300 px-3 py-2';
+        tdTgl.textContent = patient.tanggalLahir;
+        tr.appendChild(tdTgl);
 
-          // Tanggal Lahir
-          const tdTgl = document.createElement("td");
-          tdTgl.className = "border border-gray-300 px-3 py-2";
-          tdTgl.textContent = patient.tanggalLahir;
-          tr.appendChild(tdTgl);
+        // Jenis Kelamin
+        const tdJK = document.createElement('td');
+        tdJK.className = 'border border-gray-300 px-3 py-2';
+        tdJK.textContent = patient.jenisKelamin;
+        tr.appendChild(tdJK);
 
-          // Jenis Kelamin
-          const tdJK = document.createElement("td");
-          tdJK.className = "border border-gray-300 px-3 py-2";
-          tdJK.textContent = patient.jenisKelamin;
-          tr.appendChild(tdJK);
+        // Alamat
+        const tdAlamat = document.createElement('td');
+        tdAlamat.className = 'border border-gray-300 px-3 py-2 max-w-xs truncate';
+        tdAlamat.title = patient.alamat;
+        tdAlamat.textContent = patient.alamat;
+        tr.appendChild(tdAlamat);
 
-          // Alamat
-          const tdAlamat = document.createElement("td");
-          tdAlamat.className =
-            "border border-gray-300 px-3 py-2 max-w-xs truncate";
-          tdAlamat.title = patient.alamat;
-          tdAlamat.textContent = patient.alamat;
-          tr.appendChild(tdAlamat);
+        // No Telepon
+        const tdTelp = document.createElement('td');
+        tdTelp.className = 'border border-gray-300 px-3 py-2 font-mono';
+        tdTelp.textContent = patient.noTelepon;
+        tr.appendChild(tdTelp);
 
-          // No Telepon
-          const tdTelp = document.createElement("td");
-          tdTelp.className = "border border-gray-300 px-3 py-2 font-mono";
-          tdTelp.textContent = patient.noTelepon;
-          tr.appendChild(tdTelp);
+        // Keluhan
+        const tdKeluhan = document.createElement('td');
+        tdKeluhan.className = 'border border-gray-300 px-3 py-2 max-w-xs truncate';
+        tdKeluhan.title = patient.keluhan;
+        tdKeluhan.textContent = patient.keluhan;
+        tr.appendChild(tdKeluhan);
 
-          // Keluhan
-          const tdKeluhan = document.createElement("td");
-          tdKeluhan.className =
-            "border border-gray-300 px-3 py-2 max-w-xs truncate";
-          tdKeluhan.title = patient.keluhan;
-          tdKeluhan.textContent = patient.keluhan;
-          tr.appendChild(tdKeluhan);
+        // Kode Diagnosa
+        const tdKode = document.createElement('td');
+        tdKode.className = 'border border-gray-300 px-3 py-2 font-mono text-center';
+        tdKode.textContent = patient.kodeDiagnosa || '';
+        tr.appendChild(tdKode);
 
-          // Kode Diagnosa
-          const tdKode = document.createElement("td");
-          tdKode.className =
-            "border border-gray-300 px-3 py-2 font-mono text-center";
-          tdKode.textContent = patient.kodeDiagnosa || "";
-          tr.appendChild(tdKode);
+        // Aksi
+        const tdAksi = document.createElement('td');
+        tdAksi.className = 'border border-gray-300 px-3 py-2 text-center space-x-2';
 
-          // Aksi
-          const tdAksi = document.createElement("td");
-          tdAksi.className =
-            "border border-gray-300 px-3 py-2 text-center space-x-2";
-
-          // Edit button
-          const btnEdit = document.createElement("button");
-          btnEdit.className =
-            "text-green-700 hover:text-green-900 focus:outline-none";
-          btnEdit.setAttribute(
-            "aria-label",
-            `Edit data pasien ${patient.nama}`
-          );
-          btnEdit.innerHTML = '<i class="fas fa-edit"></i>';
-          btnEdit.addEventListener("click", () => {
-            startEdit(index);
-          });
-          tdAksi.appendChild(btnEdit);
-
-          // Delete button
-          const btnDelete = document.createElement("button");
-          btnDelete.className =
-            "text-red-600 hover:text-red-800 focus:outline-none";
-          btnDelete.setAttribute(
-            "aria-label",
-            `Hapus data pasien ${patient.nama}`
-          );
-          btnDelete.innerHTML = '<i class="fas fa-trash-alt"></i>';
-          btnDelete.addEventListener("click", () => {
-            deletePatient(index);
-          });
-          tdAksi.appendChild(btnDelete);
-
-          tr.appendChild(tdAksi);
-
-          tableBody.appendChild(tr);
+        // Edit button
+        const btnEdit = document.createElement('button');
+        btnEdit.className = 'text-green-700 hover:text-green-900 focus:outline-none';
+        btnEdit.setAttribute('aria-label', `Edit data pasien ${patient.nama}`);
+        btnEdit.innerHTML = '<i class="fas fa-edit"></i>';
+        btnEdit.addEventListener('click', () => {
+          startEdit(index);
         });
-      }
+        tdAksi.appendChild(btnEdit);
 
-      // Clear form inputs
-      function clearForm() {
-        form.reset();
-        kodeDiagnosaInput.value = "";
-        editIndex = -1;
-        btnSubmit.innerHTML = '<i class="fas fa-save"></i><span>Simpan</span>';
-      }
+        // Delete button
+        const btnDelete = document.createElement('button');
+        btnDelete.className = 'text-red-600 hover:text-red-800 focus:outline-none';
+        btnDelete.setAttribute('aria-label', `Hapus data pasien ${patient.nama}`);
+        btnDelete.innerHTML = '<i class="fas fa-trash-alt"></i>';
+        btnDelete.addEventListener('click', () => {
+          deletePatient(index);
+        });
+        tdAksi.appendChild(btnDelete);
 
-      // Start editing a patient
-      function startEdit(index) {
-        const patient = patients[index];
-        form.nama.value = patient.nama;
-        form.nik.value = patient.nik;
-        form.tanggalLahir.value = patient.tanggalLahir;
-        form.jenisKelamin.value = patient.jenisKelamin;
-        form.alamat.value = patient.alamat;
-        form.noTelepon.value = patient.noTelepon;
-        form.keluhan.value = patient.keluhan;
-        kodeDiagnosaInput.value = patient.kodeDiagnosa || "";
-        editIndex = index;
-        btnSubmit.innerHTML = '<i class="fas fa-save"></i><span>Update</span>';
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+        tr.appendChild(tdAksi);
 
-      // Delete patient
-      function deletePatient(index) {
-        if (
-          confirm(
-            `Apakah Anda yakin ingin menghapus data pasien "${patients[index].nama}"?`
-          )
-        ) {
-          patients.splice(index, 1);
-          savePatients();
-          renderTable();
-          if (editIndex === index) {
-            clearForm();
-          }
-        }
-      }
+        tableBody.appendChild(tr);
+      });
+    }
 
-      // Form submit handler
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
+    // Clear form inputs
+    function clearForm() {
+      form.reset();
+      kodeDiagnosaInput.value = '';
+      editIndex = -1;
+      btnSubmit.innerHTML = '<i class="fas fa-save"></i><span>Simpan</span>';
+    }
 
-        // Validate NIK length (16 digits)
-        if (!/^\d{16}$/.test(form.nik.value.trim())) {
-          alert("NIK harus terdiri dari 16 digit angka.");
-          form.nik.focus();
-          return;
-        }
+    // Start editing a patient
+    function startEdit(index) {
+      const patient = patients[index];
+      form.nama.value = patient.nama;
+      form.nik.value = patient.nik;
+      form.tanggalLahir.value = patient.tanggalLahir;
+      form.jenisKelamin.value = patient.jenisKelamin;
+      form.alamat.value = patient.alamat;
+      form.noTelepon.value = patient.noTelepon;
+      form.keluhan.value = patient.keluhan;
+      kodeDiagnosaInput.value = patient.kodeDiagnosa || '';
+      editIndex = index;
+      btnSubmit.innerHTML = '<i class="fas fa-save"></i><span>Update</span>';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-        // Validate phone number pattern
-        if (!/^\+?\d{9,15}$/.test(form.noTelepon.value.trim())) {
-          alert(
-            "Nomor telepon tidak valid. Masukkan nomor dengan 9-15 digit, bisa dengan kode negara."
-          );
-          form.noTelepon.focus();
-          return;
-        }
-
-        // Pastikan kode diagnosa sudah terisi (otomatis)
-        let kodeDiag = kodeDiagnosaInput.value.trim();
-        if (!kodeDiag) {
-          kodeDiag = getKodeDiagnosa(form.keluhan.value.trim());
-        }
-
-        const newPatient = {
-          nama: form.nama.value.trim(),
-          nik: form.nik.value.trim(),
-          tanggalLahir: form.tanggalLahir.value,
-          jenisKelamin: form.jenisKelamin.value,
-          alamat: form.alamat.value.trim(),
-          noTelepon: form.noTelepon.value.trim(),
-          keluhan: form.keluhan.value.trim(),
-          kodeDiagnosa: kodeDiag,
-        };
-
-        if (editIndex === -1) {
-          // Add new patient
-          patients.push(newPatient);
-        } else {
-          // Update existing patient
-          patients[editIndex] = newPatient;
-        }
-
+    // Delete patient
+    function deletePatient(index) {
+      if (confirm(`Apakah Anda yakin ingin menghapus data pasien "${patients[index].nama}"?`)) {
+        patients.splice(index, 1);
         savePatients();
         renderTable();
-        clearForm();
-      });
+        if (editIndex === index) {
+          clearForm();
+        }
+      }
+    }
 
-      // Reset button clears form and cancels edit mode
-      btnReset.addEventListener("click", () => {
-        clearForm();
-      });
+    // Form submit handler
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
 
-      // Initialize
-      loadPatients();
+      // Validate NIK length (16 digits)
+      if (!/^\d{16}$/.test(form.nik.value.trim())) {
+        alert('NIK harus terdiri dari 16 digit angka.');
+        form.nik.focus();
+        return;
+      }
+
+      // Validate phone number pattern
+      if (!/^\+?\d{9,15}$/.test(form.noTelepon.value.trim())) {
+        alert('Nomor telepon tidak valid. Masukkan nomor dengan 9-15 digit, bisa dengan kode negara.');
+        form.noTelepon.focus();
+        return;
+      }
+
+      // Pastikan kode diagnosa sudah terisi (otomatis)
+      let kodeDiag = kodeDiagnosaInput.value.trim();
+      if (!kodeDiag) {
+        kodeDiag = getKodeDiagnosa(form.keluhan.value.trim());
+      }
+
+      const newPatient = {
+        nama: form.nama.value.trim(),
+        nik: form.nik.value.trim(),
+        tanggalLahir: form.tanggalLahir.value,
+        jenisKelamin: form.jenisKelamin.value,
+        alamat: form.alamat.value.trim(),
+        noTelepon: form.noTelepon.value.trim(),
+        keluhan: form.keluhan.value.trim(),
+        kodeDiagnosa: kodeDiag,
+      };
+
+      if (editIndex === -1) {
+        // Add new patient
+        patients.push(newPatient);
+      } else {
+        // Update existing patient
+        patients[editIndex] = newPatient;
+      }
+
+      savePatients();
       renderTable();
-    </script>
-  </body>
+      clearForm();
+    });
+
+    // Reset button clears form and cancels edit mode
+    btnReset.addEventListener('click', () => {
+      clearForm();
+    });
+
+    // Initialize
+    loadPatients();
+    renderTable();
+  </script>
+ </body>
 </html>
